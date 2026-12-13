@@ -1,5 +1,5 @@
 # FoodDeliveryOrders
-# 🛵 Food Delivery Data Analysis Dashboard
+# Food Delivery Data Analysis Dashboard
 
 An analysis of food delivery orders from Karachi, Lahore and Islamabad, with an interactive Streamlit dashboard.
 

@@ -7,7 +7,7 @@ import seaborn as sns
 import streamlit as st
 
 #Page setup
-st.set_page_config(page_title="Food Delivery Dashboard", page_icon="🛵", layout="wide")
+st.set_page_config(page_title="Food Delivery Dashboard", page_icon="F", layout="wide")
 
 NAVY, CREAM, CORAL, SAND = "#14213D", "#FBF5E9", "#E8685A", "#C9A66B"
 CITY_COLORS = {"Karachi": NAVY, "Lahore": CORAL, "Islamabad": SAND}

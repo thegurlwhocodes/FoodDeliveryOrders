@@ -6,7 +6,7 @@ import pandas as pd
 import seaborn as sns
 import streamlit as st
 
-# ---------- Page setup ----------
+#Page setup
 st.set_page_config(page_title="Food Delivery Dashboard", page_icon="🛵", layout="wide")
 
 NAVY, CREAM, CORAL, SAND = "#14213D", "#FBF5E9", "#E8685A", "#C9A66B"
@@ -32,7 +32,7 @@ DATA_PATH = Path(__file__).parent / "food_delivery_orders.csv"
 REQUIRED_COLUMNS = ["Order_ID", "City", "Time_Slot", "Delivery_Min", "Order_Amount", "Status"]
 
 
-# ---------- Clean data (same steps as the notebook) ----------
+#Clean data (same steps as the notebook)
 def clean_data(raw):
     df = raw.copy()
     for col in ["City", "Time_Slot", "Status"]:
@@ -44,7 +44,7 @@ def clean_data(raw):
     return df[(df["Delivery_Min"] <= 120) & (df["Order_Amount"] <= 10000)].copy()
 
 
-# ---------- Choose the data source ----------
+#Choose the data source
 st.sidebar.header("Data source")
 source = st.sidebar.radio(
     "Load data from", ["Default file", "Upload a file"]
@@ -77,7 +77,7 @@ except (OSError, ValueError, AttributeError, TypeError):
     st.error("This file could not be read or cleaned. Check that it is a valid food delivery CSV.")
     st.stop()
 
-# ---------- Sidebar filters ----------
+#Sidebar filters
 st.sidebar.header("Filters")
 
 
@@ -96,7 +96,7 @@ filtered = data[
     & data["Status"].isin(statuses)
 ]
 
-# ---------- Header ----------
+#Header
 st.title("🛵 Food Delivery Dashboard")
 st.write("Order, delivery time and revenue insights for the selected filters.")
 
@@ -104,7 +104,7 @@ if filtered.empty:
     st.warning("No orders match these filters. Select at least one option in each filter.")
     st.stop()
 
-# ---------- Key metrics ----------
+#Key metrics
 delivered = filtered[filtered["Status"] == "Delivered"]
 
 c1, c2, c3, c4 = st.columns(4)
@@ -127,7 +127,7 @@ def new_chart(title):
     return plt.subplots(figsize=(7, 4.2))
 
 
-# ---------- Charts ----------
+#charts
 tab1, tab2, tab3 = st.tabs(["Orders", "Delivery time", "Data"])
 
 with tab1:

@@ -97,7 +97,7 @@ filtered = data[
 ]
 
 #Header
-st.title("🛵 Food Delivery Dashboard")
+st.title("Food Delivery Dashboard")
 st.write("Order, delivery time and revenue insights for the selected filters.")
 
 if filtered.empty:

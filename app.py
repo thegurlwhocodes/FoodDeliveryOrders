@@ -19,9 +19,9 @@ SLOT_ORDER = ["Lunch", "Dinner", "Late Night"]
 sns.set_theme(
     style="whitegrid",
     rc={
-        "figure.facecolor": CREAM, "axes.facecolor": CREAM, "grid.color": "#E8DDC8",
+        "figure.facecolor": "white", "axes.facecolor": "white", "grid.color": "#E8DDC8",
         "axes.edgecolor": NAVY, "axes.labelcolor": NAVY, "text.color": NAVY,
-        "xtick.color": NAVY, "ytick.color": NAVY, "legend.facecolor": CREAM,
+        "xtick.color": NAVY, "ytick.color": NAVY, "legend.facecolor": "white",
     },
 )
 
